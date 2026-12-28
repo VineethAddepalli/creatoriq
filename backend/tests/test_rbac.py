@@ -32,9 +32,17 @@ def test_agency_can_access_agency_roster(client, agency_token):
 
 
 def test_marketing_team_role_access_and_guards(client):
+    import uuid
+    email = f"mkt_{uuid.uuid4().hex[:6]}@creatoriq.com"
+    test_pw = "CiPytestAuth#942"
+    reg_res = client.post(
+        "/api/v1/auth/register",
+        json={"email": email, "password": test_pw, "full_name": "Mkt Tester", "role": "Marketing Team"},
+    )
+    assert reg_res.status_code == 201
     login_res = client.post(
         "/api/v1/auth/login",
-        json={"email": "marketing@creatoriq.com", "password": "Password123!"},
+        json={"email": email, "password": test_pw},
     )
     assert login_res.status_code == 200
     token = login_res.json()["access_token"]

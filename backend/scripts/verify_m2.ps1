@@ -1,4 +1,6 @@
-$loginRes = Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/v1/auth/login' -Method Post -ContentType 'application/json' -Body '{"email":"creator@creatoriq.com","password":"Password123!"}'
+$pw = $env:SEED_DEMO_PASSWORD; if (-not $pw) { throw "Set SEED_DEMO_PASSWORD before running." }
+$body = @{ email = "creator@creatoriq.com"; password = $pw } | ConvertTo-Json
+$loginRes = Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/v1/auth/login' -Method Post -ContentType 'application/json' -Body $body
 $token = $loginRes.access_token
 Write-Host "Token obtained successfully. Role: $($loginRes.user.role)"
 $headers = @{ Authorization = "Bearer $token" }

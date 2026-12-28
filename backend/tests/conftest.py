@@ -12,9 +12,11 @@ from app.core.security import get_password_hash, create_access_token
 from app.models.user import Role, User, CreatorProfile, AgencyProfile
 from scripts.seed_data import seed_database
 
+TEST_PASSWORD = os.getenv("SEED_DEMO_PASSWORD", "CiPytestAuth#942")
+
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_db():
-    os.environ.setdefault("SEED_DEMO_PASSWORD", "Password123!")
+    os.environ.setdefault("SEED_DEMO_PASSWORD", TEST_PASSWORD)
     seed_database()
     yield
 
@@ -31,7 +33,7 @@ def creator_token(client):
         role = db.query(Role).filter(Role.name == "Creator").first()
         user = User(
             email="creator@creatoriq.com",
-            hashed_password=get_password_hash("Password123!"),
+            hashed_password=get_password_hash(TEST_PASSWORD),
             full_name="Alex Rivera",
             role_id=role.id,
             is_active=True,
@@ -53,7 +55,7 @@ def agency_token(client):
         role = db.query(Role).filter(Role.name == "Agency").first()
         user = User(
             email="agency@creatoriq.com",
-            hashed_password=get_password_hash("Password123!"),
+            hashed_password=get_password_hash(TEST_PASSWORD),
             full_name="Apex Talent",
             role_id=role.id,
             is_active=True,
@@ -75,7 +77,7 @@ def admin_token(client):
         role = db.query(Role).filter(Role.name == "Administrator").first()
         user = User(
             email="admin@creatoriq.com",
-            hashed_password=get_password_hash("Password123!"),
+            hashed_password=get_password_hash(TEST_PASSWORD),
             full_name="System Admin",
             role_id=role.id,
             is_active=True,

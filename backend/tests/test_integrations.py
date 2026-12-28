@@ -153,7 +153,7 @@ def test_x_mock_connect_sync_and_analytics(client):
     email = f"x_mock_{uuid.uuid4().hex[:6]}@creatoriq.com"
     reg = client.post("/api/v1/auth/register", json={
         "email": email,
-        "password": "Password123!",
+        "password": "CiPytestAuth#942",
         "full_name": "X Mock Tester",
         "role": "Creator"
     })

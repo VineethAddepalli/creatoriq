@@ -44,8 +44,10 @@ def measure_endpoint(client: httpx.Client, method: str, path: str, headers: dict
 
 def run_benchmark():
     with httpx.Client(base_url=BASE_URL, timeout=30.0) as client:
-        # Authenticate as demo creator
-        login_res = client.post("/auth/login", json={"email": "creator@creatoriq.com", "password": "Password123!"})
+        seed_pw = os.getenv("SEED_DEMO_PASSWORD", "").strip()
+        if not seed_pw:
+            raise RuntimeError("Set SEED_DEMO_PASSWORD in the environment before running verify_performance.py")
+        login_res = client.post("/auth/login", json={"email": "creator@creatoriq.com", "password": seed_pw})
         if login_res.status_code != 200:
             raise RuntimeError(f"Login failed: {login_res.status_code} {login_res.text}")
         token = login_res.json()["access_token"]
