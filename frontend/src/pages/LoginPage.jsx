@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Sparkles, Lock, Mail, AlertCircle, ArrowRight, UserCheck } from 'lucide-react';
+import { Sparkles, Lock, Mail, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -25,11 +25,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const fillDemo = (demoEmail) => {
-    setEmail(demoEmail);
-    setPassword('Password123!');
   };
 
   return (
@@ -69,7 +64,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="creator@creatoriq.com"
+                  placeholder="you@example.com"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/90 border border-sky-200 text-slate-900 placeholder-slate-400 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none transition-all"
                 />
               </div>
@@ -84,7 +79,7 @@ export default function LoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
+                  placeholder="Enter your password"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/90 border border-sky-200 text-slate-900 placeholder-slate-400 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none transition-all"
                 />
               </div>
@@ -105,48 +100,6 @@ export default function LoginPage() {
               )}
             </button>
           </form>
-
-          {/* Quick Demo One-Click Fill */}
-          <div className="mt-6 pt-5 border-t border-sky-100">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 uppercase tracking-wider mb-3">
-              <UserCheck className="w-3.5 h-3.5 text-sky-600" />
-              <span>One-Click Role Demos</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => fillDemo('creator@creatoriq.com')}
-                className="p-2.5 rounded-xl bg-white/80 hover:bg-sky-50 border border-sky-200/80 hover:border-sky-400 text-left transition-all shadow-sm"
-              >
-                <div className="font-bold text-sky-700">Creator</div>
-                <div className="text-[10px] text-slate-600 truncate">creator@creatoriq.com</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo('agency@creatoriq.com')}
-                className="p-2.5 rounded-xl bg-white/80 hover:bg-indigo-50 border border-sky-200/80 hover:border-indigo-300 text-left transition-all shadow-sm"
-              >
-                <div className="font-bold text-indigo-700">Agency</div>
-                <div className="text-[10px] text-slate-600 truncate">agency@creatoriq.com</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo('marketing@creatoriq.com')}
-                className="p-2.5 rounded-xl bg-white/80 hover:bg-emerald-50 border border-sky-200/80 hover:border-emerald-300 text-left transition-all shadow-sm"
-              >
-                <div className="font-bold text-emerald-700">Marketing</div>
-                <div className="text-[10px] text-slate-600 truncate">marketing@creatoriq.com</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo('admin@creatoriq.com')}
-                className="p-2.5 rounded-xl bg-white/80 hover:bg-rose-50 border border-sky-200/80 hover:border-rose-300 text-left transition-all shadow-sm"
-              >
-                <div className="font-bold text-rose-700">Admin</div>
-                <div className="text-[10px] text-slate-600 truncate">admin@creatoriq.com</div>
-              </button>
-            </div>
-          </div>
 
           <div className="mt-6 text-center text-xs text-slate-600">
             Don't have an account?{' '}

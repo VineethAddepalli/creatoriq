@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Sparkles, Video, Briefcase, BarChart3, Shield, AlertCircle, ArrowRight } from 'lucide-react';
+import { Sparkles, Video, Briefcase, BarChart3, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -38,13 +38,6 @@ export default function RegisterPage() {
       desc: 'Brand campaign managers & strategists',
       icon: BarChart3,
       color: 'border-emerald-500 bg-emerald-50/90 text-emerald-700 ring-2 ring-emerald-500/30'
-    },
-    {
-      id: 'Administrator',
-      title: 'Admin',
-      desc: 'System governance & system telemetry',
-      icon: Shield,
-      color: 'border-rose-500 bg-rose-50/90 text-rose-700 ring-2 ring-rose-500/30'
     }
   ];
 
@@ -105,7 +98,7 @@ export default function RegisterPage() {
               <label className="block text-xs font-bold text-slate-700 mb-2.5">
                 Select Your Role
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {rolesConfig.map((r) => {
                   const Icon = r.icon;
                   const isSelected = role === r.id;

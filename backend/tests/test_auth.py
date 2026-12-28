@@ -31,6 +31,19 @@ def test_register_invalid_role(client):
     assert response.status_code == 400
     assert "Invalid role" in response.json()["detail"]
 
+
+def test_register_administrator_forbidden(client):
+    for blocked_role in ("Administrator", "Admin", "administrator"):
+        payload = {
+            "email": f"admin_try_{uuid.uuid4().hex[:6]}@creatoriq.com",
+            "password": "Password123!",
+            "full_name": "Blocked Admin",
+            "role": blocked_role,
+        }
+        response = client.post("/api/v1/auth/register", json=payload)
+        assert response.status_code == 403
+        assert "Administrator" in response.json()["detail"]
+
 def test_login_success(client):
     payload = {
         "email": "creator@creatoriq.com",

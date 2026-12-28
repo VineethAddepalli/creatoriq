@@ -8,7 +8,8 @@ from app.api.deps import get_current_user
 
 router = APIRouter()
 
-VALID_ROLES = ["Creator", "Agency", "Marketing Team", "Administrator"]
+PUBLIC_REGISTER_ROLES = ["Creator", "Agency", "Marketing Team"]
+VALID_ROLES = [*PUBLIC_REGISTER_ROLES, "Administrator"]
 
 def build_user_response(user: User) -> UserResponse:
     creator_p = None
@@ -44,10 +45,15 @@ def build_user_response(user: User) -> UserResponse:
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def register(req: RegisterRequest, db: Session = Depends(get_db)):
-    if req.role not in VALID_ROLES:
+    if req.role.strip().lower() in ("administrator", "admin"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public registration for Administrator accounts is disabled. Contact an existing administrator."
+        )
+    if req.role not in PUBLIC_REGISTER_ROLES:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid role '{req.role}'. Valid roles are: {VALID_ROLES}"
+            detail=f"Invalid role '{req.role}'. Valid public roles are: {PUBLIC_REGISTER_ROLES}"
         )
 
     # Check existing user
