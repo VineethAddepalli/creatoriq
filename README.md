@@ -14,21 +14,21 @@ CreatorIQ is a production-grade, multi-platform creator analytics and content in
 
 ---
 
-## 📑 System Documentation Index
+## System Documentation Index
 
 Comprehensive design specifications, API references, deployment guides, and evaluation reports are available in the `/docs` directory:
-- 📖 [**Objectives & Core Workflows**](docs/objectives-and-workflows.md): Detailed problem statement, role permission matrix (`Creator`, `Agency`, `Marketing Team`, `Administrator`), and end-to-end user workflows.
-- 🏛️ [**Architecture & Schema Specification**](docs/architecture-and-schema.md): Full-stack architectural blueprints, ASCII & Mermaid diagrams, relational PostgreSQL ER schema, and secondary MongoDB document models.
-- 📐 [**UI Wireframes & User Navigation Flow**](docs/ui-wireframes-and-flow.md): Screen-by-screen wireframe layouts and routing specifications for all application screens.
-- 🏁 [**Final Project Report**](docs/final-project-report.md): Complete Milestones 1–4 summary covering implemented modules (1–10), schema optimizations, test results, and deployment readiness.
-- 🔌 [**Complete API Reference**](docs/api-reference.md): Organized endpoint catalog across Auth, Dashboard, Integrations, Content, Audience, Growth, Revenue, Notifications, Reports, Agency, and Admin.
-- 🚀 [**Cloud Deployment Guide (AWS & Azure)**](docs/deployment-guide.md): Step-by-step production deployment instructions using `docker-compose.prod.yml`, Nginx HTTPS/TLS, and managed databases.
-- ⚡ [**Performance Benchmark Report**](docs/performance-report.md): Measured cold vs. Redis-cached API latencies, PDF/Excel generation speed, and concurrency stability (`backend/scripts/verify_performance.py`).
-- 🎬 [**Live Demo Checklist**](docs/demo-checklist.md): End-to-end demonstration walkthrough across RBAC, live YouTube & mock X sync, analytics, revenue, alerts, and exports.
+- [**Objectives & Core Workflows**](docs/objectives-and-workflows.md): Detailed problem statement, role permission matrix (`Creator`, `Agency`, `Marketing Team`, `Administrator`), and end-to-end user workflows.
+- [**Architecture & Schema Specification**](docs/architecture-and-schema.md): Full-stack architectural blueprints, ASCII & Mermaid diagrams, relational PostgreSQL ER schema, and secondary MongoDB document models.
+- [**UI Wireframes & User Navigation Flow**](docs/ui-wireframes-and-flow.md): Screen-by-screen wireframe layouts and routing specifications for all application screens.
+- [**Final Project Report**](docs/final-project-report.md): Complete Milestones 1–4 summary covering implemented modules (1–10), schema optimizations, test results, and deployment readiness.
+- [**Complete API Reference**](docs/api-reference.md): Organized endpoint catalog across Auth, Dashboard, Integrations, Content, Audience, Growth, Revenue, Notifications, Reports, Agency, and Admin.
+- [**Cloud Deployment Guide (AWS & Azure)**](docs/deployment-guide.md): Step-by-step production deployment instructions using `docker-compose.prod.yml`, Nginx HTTPS/TLS, and managed databases.
+- [**Performance Benchmark Report**](docs/performance-report.md): Measured cold vs. Redis-cached API latencies, PDF/Excel generation speed, and concurrency stability (`backend/scripts/verify_performance.py`).
+- [**Live Demo Checklist**](docs/demo-checklist.md): End-to-end demonstration walkthrough across RBAC, live YouTube & mock X sync, analytics, revenue, alerts, and exports.
 
 ---
 
-## ✅ Milestones Completion Checklist
+## Milestones Completion Checklist
 
 - [x] **Milestone 1 (Weeks 1–2):** System design docs, FastAPI + SQLAlchemy + Alembic + MongoDB + Redis core, JWT + RBAC (`Creator`, `Agency`, `Marketing Team`, `Administrator`), Initial Dashboard UI.
 - [x] **Milestone 2 (Weeks 3–4):** Multi-platform social integrations (Live **YouTube Data API v3** + **X Mock/Sandbox Adapter** + Instagram/TikTok/Facebook/LinkedIn), Celery Beat sync, Content Analytics, Audience Demographics & 7×24 Heatmap, Growth Forecasting.
@@ -37,7 +37,7 @@ Comprehensive design specifications, API references, deployment guides, and eval
 
 ---
 
-## 🚀 What's New in Milestone 2
+## What's New in Milestone 2
 
 Milestone 2 advances CreatorIQ with 4 core production modules:
 
@@ -70,7 +70,7 @@ Milestone 2 advances CreatorIQ with 4 core production modules:
 
 ---
 
-## 🛠️ Tech Stack & Polyglot Architecture
+## Tech Stack & Polyglot Architecture
 
 - **Backend**: Python 3.11+, FastAPI (ASGI), SQLAlchemy ORM, Pydantic v2, Alembic (migrations), Celery (asynchronous ingestion), Redis (caching & broker), JWT + OAuth2 (bcrypt password hashing).
 - **Frontend**: React 18, Vite, Tailwind CSS, React Router v6, Axios (with auth interceptors), Recharts data visualization library, Lucide icons.
@@ -82,7 +82,7 @@ Milestone 2 advances CreatorIQ with 4 core production modules:
 
 ---
 
-## 👥 User Roles & Permissions
+## User Roles & Permissions
 
 CreatorIQ enforces role-based access control (`require_roles([...])`) across four distinct account roles:
 
@@ -95,7 +95,7 @@ CreatorIQ enforces role-based access control (`require_roles([...])`) across fou
 
 ---
 
-## 🚀 Quickstart Guide
+## Quickstart Guide
 
 ### Option A: Using Docker & Docker Compose (Recommended for Full Stack)
 
@@ -114,9 +114,9 @@ docker compose up --build
 ```
 
 **Accessing Services:**
-- 🌐 **Frontend Application**: [http://localhost:3000](http://localhost:3000)
-- ⚙️ **FastAPI Backend Swagger Docs**: [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs)
-- 🩺 **System Health Endpoint**: [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
+- **Frontend Application**: [http://localhost:3000](http://localhost:3000)
+- **FastAPI Backend Swagger Docs**: [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs)
+- **System Health Endpoint**: [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
 
 ### Option B: Production Docker Deployment (`docker-compose.prod.yml`)
 
@@ -184,7 +184,7 @@ The frontend will be live at [http://localhost:5173](http://localhost:5173).
 
 ---
 
-## 🧪 Automated Testing, Performance & CI/CD
+## Automated Testing, Performance & CI/CD
 
 A comprehensive automated test suite (**48 tests**) validates authentication & token refresh, RBAC dependencies across all 4 roles, live YouTube & mock X integrations, content analytics, audience demographics, growth forecasting, revenue & sponsorships, KPI alerts, PDF/Excel exports, and `X-Process-Time` telemetry:
 
@@ -217,7 +217,7 @@ CI/CD automation is defined in [`.github/workflows/ci-cd.yml`](.github/workflows
 
 ---
 
-## 📊 Core API Endpoints
+## Core API Endpoints
 
 ### 1. Social Media Integrations (`/api/v1/integrations`)
 - `GET /api/v1/integrations/accounts`: List connected social media channels and sync statuses.
@@ -267,7 +267,7 @@ CI/CD automation is defined in [`.github/workflows/ci-cd.yml`](.github/workflows
 
 ---
 
-## 🎨 Frontend Navigation & Visualization Views
+## Frontend Navigation & Visualization Views
 
 1. **Creator Overview Dashboard (`/dashboard`)**: White & Sky-Blue glassmorphism KPI overview (with live `Estimated Revenue` synced from Revenue API), engagement velocity, channel share, and top content.
 2. **Social Integrations (`/integrations`)**: Visual channel cards for YouTube (live Data API v3), Instagram, TikTok, Facebook, X (mock/sandbox adapter), and LinkedIn.
