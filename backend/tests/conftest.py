@@ -14,6 +14,7 @@ from scripts.seed_data import seed_database
 
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_db():
+    os.environ.setdefault("SEED_DEMO_PASSWORD", "Password123!")
     seed_database()
     yield
 

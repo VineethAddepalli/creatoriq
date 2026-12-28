@@ -82,16 +82,16 @@ Milestone 2 advances CreatorIQ with 4 core production modules:
 
 ---
 
-## 👥 Demo User Credentials
+## 👥 User Roles & Permissions
 
-The platform features pre-seeded demo accounts across all 4 system roles. You can log in using these credentials or click the **One-Click Role Demo** buttons on the login screen (`/login`):
+CreatorIQ enforces role-based access control (`require_roles([...])`) across four distinct account roles:
 
-| Role | Email | Password | Primary Responsibilities & Permissions |
-|---|---|---|---|
-| **Creator** | `creator@creatoriq.com` | `Password123!` | View personal multi-platform analytics, engagement velocity charts, revenue benchmarks, social integrations, and content comparisons. |
-| **Agency** | `agency@creatoriq.com` | `Password123!` | Manage multi-creator talent rosters, aggregate portfolio reach, and view creator performance benchmarks (`/agency`). |
-| **Marketing Team** | `marketing@creatoriq.com` | `Password123!` | Track brand campaigns, evaluate cross-platform engagement rates, and inspect audience demographics. |
-| **Administrator** | `admin@creatoriq.com` | `Password123!` | Full governance, RBAC management, database cluster telemetry, and audit logging (`/admin`). |
+| Role | Primary Responsibilities & Permissions |
+|---|---|
+| **Creator** | View personal multi-platform analytics, engagement velocity charts, revenue benchmarks, social integrations, content comparisons, and export reports. |
+| **Agency** | Manage multi-creator talent rosters, aggregate portfolio reach, and monitor creator performance benchmarks (`/agency`). |
+| **Marketing Team** | Track brand campaigns, evaluate cross-platform engagement rates, and inspect audience demographics. |
+| **Administrator** | Full governance, RBAC management, database cluster telemetry, and audit logging (`/admin`). *(Restricted to seeded/admin-provisioned accounts; public signup disabled.)* |
 
 ---
 
@@ -158,7 +158,7 @@ pip install -r requirements.txt
 # Run Alembic database migrations (creates SocialAccount, SyncJobLog, etc.)
 python -m alembic upgrade head
 
-# Seed initial roles, demo users, 6 platforms, 90 days of metrics, and rich MongoDB payloads
+# Seed initial roles, sample accounts (set SEED_DEMO_PASSWORD in .env first), 6 platforms, and 90 days of metrics
 python scripts/seed_data.py
 
 # Start FastAPI server

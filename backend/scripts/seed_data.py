@@ -43,10 +43,10 @@ def seed_database():
         print(f"[OK] Verified {len(roles_map)} system roles.")
 
         # 3. Seed Users
+        seed_password = os.getenv("SEED_DEMO_PASSWORD", "").strip()
         demo_users_data = [
             {
                 "email": "creator@creatoriq.com",
-                "password": "Password123!",
                 "full_name": "Alex Rivera",
                 "role": "Creator",
                 "handle": "@alexrivera_tech",
@@ -56,7 +56,6 @@ def seed_database():
             },
             {
                 "email": "agency@creatoriq.com",
-                "password": "Password123!",
                 "full_name": "Apex Talent Group",
                 "role": "Agency",
                 "agency_name": "Apex Talent & Creator Management",
@@ -64,13 +63,11 @@ def seed_database():
             },
             {
                 "email": "marketing@creatoriq.com",
-                "password": "Password123!",
                 "full_name": "Morgan Taylor",
                 "role": "Marketing Team"
             },
             {
                 "email": "admin@creatoriq.com",
-                "password": "Password123!",
                 "full_name": "System Administrator",
                 "role": "Administrator"
             }
@@ -80,9 +77,13 @@ def seed_database():
         for udata in demo_users_data:
             user = db.query(User).filter(User.email == udata["email"]).first()
             if not user:
+                if not seed_password:
+                    raise RuntimeError(
+                        "SEED_DEMO_PASSWORD environment variable must be set before seeding new user accounts."
+                    )
                 user = User(
                     email=udata["email"],
-                    hashed_password=get_password_hash(udata["password"]),
+                    hashed_password=get_password_hash(seed_password),
                     full_name=udata["full_name"],
                     role_id=roles_map[udata["role"]].id,
                     is_active=True,

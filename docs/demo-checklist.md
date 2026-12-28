@@ -18,8 +18,8 @@ Follow this step-by-step script during the final project presentation to showcas
 
 ### Step 1: Login & Role-Based Access Control (RBAC)
 1. Open `http://localhost:5173/login` — highlight the **White & Sky-Blue Glassmorphism** UI.
-2. Click the **Creator** demo button (`creator@creatoriq.com`) and click **Sign In to Dashboard**.
-3. *(Optional RBAC proof)*: Show that `Creator` sidebar hides **Agency Roster** and **System Governance**, while logging in with **Admin** (`admin@creatoriq.com`) unlocks `/admin` telemetry.
+2. Sign in with a registered **Creator** account (or register a new account via `/register`) and click **Sign In to Dashboard**.
+3. *(Optional RBAC proof)*: Show that a `Creator` account's sidebar hides **Agency Roster** and **System Governance**, while an **Administrator** account unlocks `/admin` telemetry.
 
 ### Step 2: Creator Overview Dashboard (`/dashboard`)
 1. Point out the 4 KPI Stat Cards (`Total Followers`, `Total Views`, `Avg. Engagement Rate`, `Estimated Revenue` synced live from `/api/v1/revenue/overview`).
